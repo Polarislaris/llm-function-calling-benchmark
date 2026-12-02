@@ -1,0 +1,87 @@
+{
+  "train": {
+    "zero_shot_prompt": {
+      "mean": 468.5,
+      "p50": 421,
+      "p95": 934,
+      "p99": 1229,
+      "max": 2259
+    },
+    "target": {
+      "mean": 35.8,
+      "p50": 32,
+      "p95": 60,
+      "p99": 94,
+      "max": 262
+    },
+    "zero_shot_prompt_plus_target": {
+      "mean": 504.3,
+      "p50": 457,
+      "p95": 972,
+      "p99": 1270,
+      "max": 2305
+    }
+  },
+  "val": {
+    "zero_shot_prompt": {
+      "mean": 452.4,
+      "p50": 396,
+      "p95": 895,
+      "p99": 1182,
+      "max": 1681
+    },
+    "target": {
+      "mean": 35.3,
+      "p50": 33,
+      "p95": 58,
+      "p99": 83,
+      "max": 188
+    },
+    "zero_shot_prompt_plus_target": {
+      "mean": 487.7,
+      "p50": 425,
+      "p95": 936,
+      "p99": 1212,
+      "max": 1731
+    },
+    "few_shot_prompt": {
+      "mean": 1040.4,
+      "p50": 984,
+      "p95": 1483,
+      "p99": 1770,
+      "max": 2269
+    },
+    "few_shot_overhead_mean": 588.0
+  },
+  "test": {
+    "zero_shot_prompt": {
+      "mean": 449.5,
+      "p50": 398,
+      "p95": 854,
+      "p99": 1217,
+      "max": 1485
+    },
+    "target": {
+      "mean": 35.3,
+      "p50": 33,
+      "p95": 59,
+      "p99": 90,
+      "max": 99
+    },
+    "zero_shot_prompt_plus_target": {
+      "mean": 484.8,
+      "p50": 440,
+      "p95": 893,
+      "p99": 1239,
+      "max": 1512
+    },
+    "few_shot_prompt": {
+      "mean": 1037.5,
+      "p50": 986,
+      "p95": 1442,
+      "p99": 1805,
+      "max": 2073
+    },
+    "few_shot_overhead_mean": 588.0
+  }
+}

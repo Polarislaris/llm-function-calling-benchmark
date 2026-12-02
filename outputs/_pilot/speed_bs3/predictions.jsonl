@@ -1,0 +1,6 @@
+{"id": 172, "raw": "[{\"name\": \"text_sentiment_analysis\", \"arguments\": {\"text\": \"The service was terrible, I will never go back.\"}}]", "prompt_tokens": 208, "new_tokens": 31, "hit_max_new_tokens": false, "batch_seconds": 14.74}
+{"id": 21, "raw": "[{\"name\": \"get_product\", \"arguments\": {\"is_id\": 12345}}}]", "prompt_tokens": 320, "new_tokens": 24, "hit_max_new_tokens": false, "batch_seconds": 14.74}
+{"id": 577, "raw": "[{\"name\": \"go\", \"arguments\": {\"q\": \"low-carb pasta dishes\"}}]", "prompt_tokens": 342, "new_tokens": 22, "hit_max_new_tokens": false, "batch_seconds": 14.74}
+{"id": 98, "raw": "[{\"name\": \"triangle_area\", \"arguments\": {\"base\": 9.3, \"height\": 6.7}}]", "prompt_tokens": 412, "new_tokens": 29, "hit_max_new_tokens": false, "batch_seconds": 31.34}
+{"id": 542, "raw": "[{\"name\": \"search\", \"arguments\": {\"term\": \"science\", \"size\": 64, \"limit\": 15, \"color\": \"ffffff\", \"offset\": 40}}]", "prompt_tokens": 421, "new_tokens": 45, "hit_max_new_tokens": false, "batch_seconds": 31.34}
+{"id": 451, "raw": "[{\"name\": \"cagr\", \"arguments\": {\"start_value\": 10000, \"end_value\": 15000, \"years\": 5}}}]", "prompt_tokens": 825, "new_tokens": 41, "hit_max_new_tokens": false, "batch_seconds": 31.34}

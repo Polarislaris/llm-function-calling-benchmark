@@ -1,0 +1,42 @@
+{
+  "n": 300,
+  "json_valid": 0.9466666666666667,
+  "parsed": 1.0,
+  "tool_correct": 0.9966666666666667,
+  "full_correct": 0.7066666666666667,
+  "full_correct_lenient": 0.74,
+  "arg_f1": 0.8596118856988423,
+  "schema_compliant": 0.9866666666666667,
+  "gold_schema_compliant": 0.99,
+  "by_n_tools": {
+    "1": {
+      "n": 100,
+      "full_correct": 0.7
+    },
+    "2-3": {
+      "n": 115,
+      "full_correct": 0.7478
+    },
+    "4+": {
+      "n": 85,
+      "full_correct": 0.6588
+    }
+  },
+  "by_n_args": {
+    "0-1": {
+      "n": 140,
+      "full_correct": 0.8286
+    },
+    "2": {
+      "n": 73,
+      "full_correct": 0.726
+    },
+    "3+": {
+      "n": 87,
+      "full_correct": 0.4943
+    }
+  },
+  "hit_max_new_tokens": 0,
+  "mean_prompt_tokens": 452.4,
+  "mean_sec_per_sample": 13.38
+}

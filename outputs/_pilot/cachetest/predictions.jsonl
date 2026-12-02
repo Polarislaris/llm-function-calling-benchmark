@@ -1,0 +1,5 @@
+{"id": 43168, "raw": "[{\"name\": \"fibonacci_numbers\", \"arguments\": {\"n\": 5}}]", "prompt_tokens": 787, "new_tokens": 20, "hit_max_new_tokens": false, "batch_seconds": 14.78}
+{"id": 36010, "raw": "[{\"name\": \"circle_area\", \"arguments\": {\"radius\": 5.0}}]", "prompt_tokens": 793, "new_tokens": 21, "hit_max_new_tokens": false, "batch_seconds": 15.31}
+{"id": 25042, "raw": "[{\"name\": \"get_ip_zipcode\", \"arguments\": {\"ip\": \"172.217.160.132\"}}]", "prompt_tokens": 812, "new_tokens": 35, "hit_max_new_tokens": false, "batch_seconds": 24.12}
+{"id": 44405, "raw": "[{\"name\": \"prime_factorization\", \"arguments\": {\"number\": 987654321}}]", "prompt_tokens": 799, "new_tokens": 28, "hit_max_new_tokens": false, "batch_seconds": 19.74}
+{"id": 14819, "raw": "[{\"name\": \"std_deviation\", \"arguments\": {\"numbers\": [10, 20, 30, 40, 50]}}]", "prompt_tokens": 807, "new_tokens": 38, "hit_max_new_tokens": false, "batch_seconds": 25.9}

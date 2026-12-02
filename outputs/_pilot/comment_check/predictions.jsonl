@@ -1,0 +1,2 @@
+{"id": 21, "raw": "[{\"name\": \"get_product\", \"arguments\": {\"is_id\": 12345}}]", "prompt_tokens": 908, "new_tokens": 24, "hit_max_new_tokens": false, "batch_seconds": 12.42}
+{"id": 98, "raw": "[{\"name\": \"triangle_area\", \"arguments\": {\"base\": 9.3, \"height\": 6.7}}]", "prompt_tokens": 1000, "new_tokens": 29, "hit_max_new_tokens": false, "batch_seconds": 14.45}
