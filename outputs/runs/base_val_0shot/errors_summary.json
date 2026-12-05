@@ -1,0 +1,49 @@
+{
+  "n_errors": 87,
+  "category": {
+    "invalid_format": 9,
+    "wrong_call_count": 4,
+    "wrong_tool": 2,
+    "missing_argument": 5,
+    "extra_argument": 29,
+    "wrong_value": 38
+  },
+  "detail": {
+    "wrong_value": 34,
+    "extra_arg_other": 20,
+    "extra_arg_default": 11,
+    "missing_call": 6,
+    "type_only": 5,
+    "missing_arg": 5,
+    "content_ok": 2,
+    "wrong_tool": 2,
+    "unparseable": 1,
+    "extra_call": 1
+  },
+  "category_by_gold_calls": {
+    "1": {
+      "invalid_format": 1,
+      "wrong_call_count": 0,
+      "wrong_tool": 1,
+      "missing_argument": 2,
+      "extra_argument": 12,
+      "wrong_value": 17
+    },
+    "2": {
+      "invalid_format": 7,
+      "wrong_call_count": 2,
+      "wrong_tool": 1,
+      "missing_argument": 2,
+      "extra_argument": 15,
+      "wrong_value": 17
+    },
+    "3+": {
+      "invalid_format": 1,
+      "wrong_call_count": 2,
+      "wrong_tool": 0,
+      "missing_argument": 1,
+      "extra_argument": 2,
+      "wrong_value": 4
+    }
+  }
+}

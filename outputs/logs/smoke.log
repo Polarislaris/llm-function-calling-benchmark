@@ -1,0 +1,23 @@
+[smoke] 20 samples, 0 already done, device=cuda, dtype=torch.bfloat16
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/311 [00:00<?, ?it/s]Loading weights: 100%|██████████| 311/311 [00:00<00:00, 4502.81it/s]
+  1/20  1.8s/batch  eta 0.6 min
+  2/20  1.6s/batch  eta 0.5 min
+  3/20  1.3s/batch  eta 0.4 min
+  4/20  1.0s/batch  eta 0.4 min
+  5/20  2.6s/batch  eta 0.4 min
+  6/20  2.1s/batch  eta 0.4 min
+  7/20  2.0s/batch  eta 0.4 min
+  8/20  1.2s/batch  eta 0.3 min
+  9/20  2.0s/batch  eta 0.3 min
+  10/20  1.0s/batch  eta 0.3 min
+  11/20  1.9s/batch  eta 0.3 min
+  12/20  0.8s/batch  eta 0.2 min
+  13/20  1.8s/batch  eta 0.2 min
+  14/20  1.3s/batch  eta 0.2 min
+  15/20  4.5s/batch  eta 0.2 min
+  16/20  1.3s/batch  eta 0.1 min
+  17/20  1.3s/batch  eta 0.1 min
+  18/20  0.9s/batch  eta 0.1 min
+  19/20  1.3s/batch  eta 0.0 min
+  20/20  1.8s/batch  eta 0.0 min
