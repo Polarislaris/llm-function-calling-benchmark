@@ -1,0 +1,2 @@
+[lora_test_3shot] 1000 samples, 1000 already done, device=cuda, dtype=torch.bfloat16
+  nothing to do
