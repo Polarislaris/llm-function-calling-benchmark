@@ -1,0 +1,13 @@
+Metric,"A (Base, 0-shot)","B (Base, 3-shot)","C (LoRA, 0-shot)","D (LoRA, 3-shot)"
+Full-call accuracy (main) (%),69.6,70.9,80.7,80.0
+  95% CI,"[66.8, 72.4]","[68.1, 73.7]","[78.3, 83.1]","[77.5, 82.4]"
+"Full-call, lenient parse (%)",71.8,72.4,80.7,80.0
+JSON valid (%),95.8,96.1,99.7,99.5
+Call count correct (%),97.3,96.4,99.0,98.5
+Tool accuracy (%),96.6,95.3,98.1,97.7
+Schema compliant (%),98.2,97.5,97.6,97.8
+Argument F1 (tool-correct rows),0.876,0.884,0.920,0.917
+Call F1,0.776,0.785,0.849,0.845
+Mean prompt tokens,491.2,1233.2,491.2,1233.2
+Mean output tokens,58.5,50.6,52.4,52.5
+Mean seconds / sample,1.69,1.47,2.87,2.88

@@ -1,0 +1,8 @@
+Error type,A,B,C,D
+invalid_format,9,17,0,0
+wrong_call_count,4,3,4,7
+wrong_tool,2,1,2,0
+missing_argument,5,7,7,11
+extra_argument,29,19,12,12
+wrong_value,38,42,29,26
+total,87,89,54,56
