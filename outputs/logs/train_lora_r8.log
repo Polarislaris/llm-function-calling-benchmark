@@ -1,0 +1,55 @@
+Loading weights:   0%|          | 0/311 [00:00<?, ?it/s]Loading weights: 100%|██████████| 311/311 [00:00<00:00, 4637.79it/s]
+device=cuda dtype=torch.bfloat16  trainable 8,716,288 / 1,729,291,264 (0.50%)
+train 3000 examples (0 skipped as too long), val 300; micro-batch 4 x accum 4 = 16; 188 steps/epoch, 376 total, warmup 11
+  ep 1 step 1/376  loss 0.3293  lr 1.82e-05  gnorm 1.740  2.4s/step  mem 9.11 GB
+  ep 1 step 10/376  loss 0.0423  lr 1.82e-04  gnorm 0.448  1.6s/step  mem 13.07 GB
+  ep 1 step 20/376  loss 0.0260  lr 1.95e-04  gnorm 0.252  1.5s/step  mem 14.18 GB
+  ep 1 step 30/376  loss 0.1441  lr 1.90e-04  gnorm 0.154  1.9s/step  mem 14.18 GB
+  ep 1 step 40/376  loss 0.0156  lr 1.84e-04  gnorm 0.165  1.7s/step  mem 19.91 GB
+  ep 1 step 50/376  loss 0.0043  lr 1.79e-04  gnorm 0.080  1.4s/step  mem 19.91 GB
+  ep 1 step 60/376  loss 0.0182  lr 1.73e-04  gnorm 0.123  1.5s/step  mem 19.91 GB
+  ep 1 step 70/376  loss 0.0576  lr 1.68e-04  gnorm 0.142  1.3s/step  mem 19.91 GB
+  ep 1 step 80/376  loss 0.0126  lr 1.62e-04  gnorm 0.091  1.4s/step  mem 19.91 GB
+  ep 1 step 90/376  loss 0.0060  lr 1.57e-04  gnorm 0.063  1.4s/step  mem 19.91 GB
+  ep 1 step 100/376  loss 0.0423  lr 1.51e-04  gnorm 0.161  1.5s/step  mem 19.91 GB
+  ep 1 step 110/376  loss 0.0299  lr 1.46e-04  gnorm 0.150  1.7s/step  mem 19.91 GB
+  ep 1 step 120/376  loss 0.0431  lr 1.40e-04  gnorm 0.178  1.6s/step  mem 19.91 GB
+  ep 1 step 130/376  loss 0.0287  lr 1.35e-04  gnorm 0.195  2.5s/step  mem 19.91 GB
+  ep 1 step 140/376  loss 0.0020  lr 1.29e-04  gnorm 0.035  1.3s/step  mem 19.91 GB
+  ep 1 step 150/376  loss 0.0632  lr 1.24e-04  gnorm 0.238  1.6s/step  mem 19.91 GB
+  ep 1 step 160/376  loss 0.0175  lr 1.18e-04  gnorm 0.103  1.7s/step  mem 19.91 GB
+  ep 1 step 170/376  loss 0.0109  lr 1.13e-04  gnorm 0.099  1.6s/step  mem 19.91 GB
+  ep 1 step 180/376  loss 0.0697  lr 1.07e-04  gnorm 0.182  1.4s/step  mem 19.91 GB
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+== epoch 1: val loss 0.0325, adapter saved to outputs/checkpoints/lora_r8/ep1
+  ep 2 step 190/376  loss 0.0171  lr 1.02e-04  gnorm 0.111  1.6s/step  mem 19.91 GB
+  ep 2 step 200/376  loss 0.0168  lr 9.64e-05  gnorm 0.117  1.5s/step  mem 19.91 GB
+  ep 2 step 210/376  loss 0.0509  lr 9.10e-05  gnorm 0.191  1.5s/step  mem 19.91 GB
+  ep 2 step 220/376  loss 0.0110  lr 8.55e-05  gnorm 0.111  1.6s/step  mem 19.91 GB
+  ep 2 step 230/376  loss 0.0036  lr 8.00e-05  gnorm 0.087  1.9s/step  mem 19.94 GB
+  ep 2 step 240/376  loss 0.0016  lr 7.45e-05  gnorm 0.064  1.4s/step  mem 19.94 GB
+  ep 2 step 250/376  loss 0.0174  lr 6.90e-05  gnorm 0.130  1.4s/step  mem 19.94 GB
+  ep 2 step 260/376  loss 0.0597  lr 6.36e-05  gnorm 0.297  1.5s/step  mem 19.94 GB
+  ep 2 step 270/376  loss 0.0356  lr 5.81e-05  gnorm 0.162  1.8s/step  mem 19.94 GB
+  ep 2 step 280/376  loss 0.0142  lr 5.26e-05  gnorm 0.119  1.4s/step  mem 19.94 GB
+  ep 2 step 290/376  loss 0.0153  lr 4.71e-05  gnorm 0.143  1.5s/step  mem 19.94 GB
+  ep 2 step 300/376  loss 0.0085  lr 4.16e-05  gnorm 0.115  1.6s/step  mem 19.94 GB
+  ep 2 step 310/376  loss 0.1362  lr 3.62e-05  gnorm 0.169  1.9s/step  mem 19.94 GB
+  ep 2 step 320/376  loss 0.0038  lr 3.07e-05  gnorm 0.055  1.6s/step  mem 19.94 GB
+  ep 2 step 330/376  loss 0.0113  lr 2.52e-05  gnorm 0.157  1.3s/step  mem 19.94 GB
+  ep 2 step 340/376  loss 0.0132  lr 1.97e-05  gnorm 0.113  1.7s/step  mem 19.94 GB
+  ep 2 step 350/376  loss 0.0092  lr 1.42e-05  gnorm 0.094  1.5s/step  mem 19.94 GB
+  ep 2 step 360/376  loss 0.0412  lr 8.77e-06  gnorm 0.162  1.4s/step  mem 19.94 GB
+  ep 2 step 370/376  loss 0.0142  lr 3.29e-06  gnorm 0.105  1.7s/step  mem 19.94 GB
+== epoch 2: val loss 0.0300, adapter saved to outputs/checkpoints/lora_r8/ep2
+{
+  "device": "cuda",
+  "gpu": "NVIDIA A100-SXM4-80GB",
+  "peak_memory_gb": 19.94,
+  "mean_sec_per_step": 1.65,
+  "steps": 376,
+  "micro_batch": 4,
+  "grad_ckpt": true,
+  "longest_example_tokens": 2286,
+  "total_minutes": 10.6
+}

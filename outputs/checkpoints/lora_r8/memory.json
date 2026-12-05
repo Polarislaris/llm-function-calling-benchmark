@@ -1,0 +1,11 @@
+{
+  "device": "cuda",
+  "gpu": "NVIDIA A100-SXM4-80GB",
+  "peak_memory_gb": 19.94,
+  "mean_sec_per_step": 1.65,
+  "steps": 376,
+  "micro_batch": 4,
+  "grad_ckpt": true,
+  "longest_example_tokens": 2286,
+  "total_minutes": 10.6
+}
