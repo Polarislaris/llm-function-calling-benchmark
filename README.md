@@ -155,7 +155,8 @@ llm-function-calling-benchmark/
 │   ├── parse.py               把模型输出解析成调用列表（严格 / 宽松两种）
 │   ├── metrics.py             所有评价指标、单条打分、按组汇总
 │   ├── errors.py              把每条错误归入一种错误类型
-│   └── stats.py               bootstrap 置信区间
+│   ├── stats.py               bootstrap 置信区间、配对 bootstrap、McNemar 精确检验、Holm 校正
+│   └── report.py              A/B/C/D 四个配置与 4 个比较的定义，读取并核对四个运行（compare_all 和 make_figures 共用）
 ├── preprocess/
 │   ├── prepare_data.py        第 1 步：校验原始文件、清洗、划分、挑示例、写 manifest，并检查结果可复现
 │   └── token_stats.py         统计 prompt/答案的 token 长度，检查不会被截断
@@ -173,8 +174,9 @@ llm-function-calling-benchmark/
 │   └── show_results.py        在终端打印所有运行和训练的结果摘要
 ├── scripts/
 │   ├── paired_compare.py      两个运行的配对检验（McNemar + bootstrap）
-│   └── make_figures.py        画图（旧版，仍按单调用版本的路径读取，待更新）
-├── tests/                     单元测试（数据、解析、指标、错误分类、prompt、训练编码），共 35 个
+│   ├── compare_all.py         一次输出 4 个比较（McNemar + bootstrap + Holm）和全部报告表格 → outputs/comparisons/<split>/
+│   └── make_figures.py        画报告和海报用的 5 张图 → outputs/figures/<split>/（PNG + PDF）
+├── tests/                     单元测试（数据、解析、指标、错误分类、prompt、训练编码、统计检验），共 39 个
 ├── data/
 │   ├── raw/                   原始 xlam_function_calling_60k.json（92 MB，不在仓库里，见第 4 节）
 │   ├── splits/                当前使用的划分：train/val/test.jsonl、fewshot_demos.jsonl、manifest.json
@@ -184,6 +186,9 @@ llm-function-calling-benchmark/
 │   ├── checkpoints/lora_r8/   正式 LoRA 训练：ep1/、ep2/（adapter 权重）、训练和 val loss 日志、
 │   │                          显存记录、config.json、selected.json（选中 ep2）
 │   ├── checkpoints/pilot_24gb_pilot/  显存试跑（检验 24 GB 是否够用），没有权重
+│   ├── comparisons/<split>/   compare_all.py 的输出：paired_tests / main_metrics / by_group / paired_by_group / errors 的 CSV，
+│   │                          report_tables.md（可直接贴进报告）和 compare_all.json（未四舍五入的全部数字）
+│   ├── figures/<split>/       make_figures.py 的输出：fig1 主结果、fig2 错误类型、fig3 按调用个数、fig4 训练曲线、fig5 按候选工具数
 │   ├── logs/                  每次推理和训练的终端日志
 │   └── token_stats.json       token 长度统计
 └── requirements.txt           依赖版本
@@ -227,6 +232,8 @@ pip install -r requirements.txt
 python tests/test_parse_metrics.py                 # 也可以用 python -m pytest tests -q 跑全部测试
 python evaluation/show_results.py _test_           # 打印 4 个 test 运行的结果摘要
 python scripts/paired_compare.py outputs/runs/base_test_0shot outputs/runs/lora_test_0shot
+python scripts/compare_all.py                      # 4 个比较 + 全部表格 → outputs/comparisons/test/
+python scripts/make_figures.py                     # 5 张图 → outputs/figures/test/（加 --split val 画 val）
 ```
 
 ### 4.3 完整复现
@@ -312,8 +319,8 @@ python inference/demo_baseline.py --dry-run         # 不加载模型，只检�
 
 ### P0：必须完成（无需 GPU）
 
-- [ ] **`compare_all.py`**：一次性输出 4 个比较的 McNemar 检验、bootstrap 置信区间和 Holm 校正，生成报告用的表格（CSV / Markdown）。
-- [ ] **更新 `make_figures.py`**：
+- [x] **`compare_all.py`**：一次性输出 4 个比较的 McNemar 检验、bootstrap 置信区间和 Holm 校正，生成报告用的表格（CSV / Markdown）。
+- [x] **更新 `make_figures.py`**：
   - 4 个配置的主指标柱状图（带 95% 置信区间）
   - 按调用个数、按候选工具数分组的对比图
   - 4 个配置的错误类型堆叠图
