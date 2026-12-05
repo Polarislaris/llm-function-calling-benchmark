@@ -31,8 +31,10 @@ def _same(a, b):
 
 
 def test_regression_on_archived_runs():
-    if not OLD_SPLIT.exists():
-        print("  (skipped: no archived v1 split)")
+    needed = [OLD_SPLIT] + [ARCHIVE / r / f for r in ("base_val_0shot", "base_val_3shot")
+                            for f in ("scores.jsonl", "predictions.jsonl", "summary.json")]
+    if not all(p.exists() for p in needed):
+        print("  (skipped: archived v1 split or runs not present, e.g. outputs/_archive_v1_single_call is git-ignored)")
         return
     gold = {r["id"]: r for r in _read(OLD_SPLIT)}
     for run in ("base_val_0shot", "base_val_3shot"):
