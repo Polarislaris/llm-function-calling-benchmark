@@ -1,0 +1,33 @@
+{
+  "path": "outputs/checkpoints/lora_r8/ep2",
+  "checkpoint": "ep2",
+  "rule": "max val full_correct (0-shot); tie -> lower val loss; tie -> earlier epoch",
+  "candidates": [
+    {
+      "epoch": 1,
+      "checkpoint": "ep1",
+      "path": "outputs/checkpoints/lora_r8/ep1",
+      "run": "lora_val_0shot_ep1",
+      "full_correct": 0.81,
+      "full_correct_ci": [
+        0.7633,
+        0.8533
+      ],
+      "val_loss": 0.03247,
+      "adapter_sha256": "bcb80f951a40b9dadaf942adf4dd7075ae65377799c10898f0561ce41bfdba9e"
+    },
+    {
+      "epoch": 2,
+      "checkpoint": "ep2",
+      "path": "outputs/checkpoints/lora_r8/ep2",
+      "run": "lora_val_0shot_ep2",
+      "full_correct": 0.82,
+      "full_correct_ci": [
+        0.7767,
+        0.8633
+      ],
+      "val_loss": 0.02999,
+      "adapter_sha256": "2b288549ae14ed590b821dc7de777150ca37f423c2f11b4aafa01d12db83fd4e"
+    }
+  ]
+}
