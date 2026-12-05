@@ -1,10 +1,10 @@
-"""Turn the model's raw text into a function call.
+"""Turn the model's raw text into a list of function calls.
 
-  strict   raw text must be exactly [{"name": ..., "arguments": {...}}].
+  strict   raw text must be exactly a JSON array of 1+ calls, each {"name": str, "arguments": dict}.
            Used for JSON validity and the main full-call metric.
-  lenient  drops <think> tags and ```json fences, then reads the first JSON it can.
-           Fixes slips like an extra "}". Used for tool acc, arg F1, schema
-           compliance and the extra metric full_correct_lenient.
+  lenient  drops <think> tags and ```json fences, then reads every call it can find.
+           Recovers slips like an extra "}" (e.g. '[{...}}, {...}]' still gives both calls).
+           Used for tool acc, arg F1, call F1, call count, schema compliance and full_correct_lenient.
 """
 from __future__ import annotations
 
@@ -19,15 +19,17 @@ def _is_call(x) -> bool:
     return isinstance(x, dict) and isinstance(x.get("name"), str) and isinstance(x.get("arguments"), dict)
 
 
-def strict_parse(raw: str):
-    """Return the call, or None if the text isn't exactly one valid call."""
+def _is_call_list(x) -> bool:
+    return isinstance(x, list) and len(x) > 0 and all(_is_call(c) for c in x)
+
+
+def strict_parse(raw: str) -> list[dict] | None:
+    """The calls, or None if the text isn't exactly a JSON array of 1+ valid calls."""
     try:
         obj = json.loads(raw.strip())
     except json.JSONDecodeError:
         return None
-    if isinstance(obj, list) and len(obj) == 1 and _is_call(obj[0]):
-        return obj[0]
-    return None
+    return obj if _is_call_list(obj) else None
 
 
 def _first_balanced(text: str):
@@ -42,16 +44,32 @@ def _first_balanced(text: str):
     return None
 
 
-def lenient_parse(raw: str):
-    """Return (first call found or None, how many calls were found)."""
+def _scan_calls(text: str) -> list[dict]:
+    """Read call objects one by one from text that may not be valid JSON as a whole.
+    A readable call is skipped over as a unit, so its `arguments` dict is never read as a call."""
+    calls, i, dec = [], 0, json.JSONDecoder()
+    while i < len(text):
+        if text[i] == "{":
+            try:
+                obj, end = dec.raw_decode(text, i)
+            except json.JSONDecodeError:
+                i += 1
+                continue
+            if _is_call(obj):
+                calls.append(obj)
+                i = end
+                continue
+        i += 1
+    return calls
+
+
+def lenient_parse(raw: str) -> list[dict]:
+    """Every call found in the output, in order. Empty list if none."""
     text = _THINK.sub("", raw).strip()
     m = _FENCE.search(text)
     if m:
         text = m.group(1).strip()
     obj = _first_balanced(text)
-    if _is_call(obj):
-        return obj, 1
-    if isinstance(obj, list):
-        calls = [c for c in obj if _is_call(c)]
-        return (calls[0] if calls else None), len(calls)
-    return None, 0
+    if _is_call_list(obj):
+        return obj
+    return _scan_calls(text)

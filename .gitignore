@@ -1,0 +1,40 @@
+# ---- data ----------------------------------------------------------------
+# raw xLAM file (92 MB). Not needed on the remote machine: data/splits/ is committed
+# and every run checks the split hashes.
+data/raw/
+
+# ---- LoRA checkpoints ------------------------------------------------------
+# Adapter weights (~35 MB per epoch) stay off git; copy them with scp / runpodctl.
+# The small files ARE committed: config.json, train_log.jsonl, eval_log.jsonl,
+# memory.json, selected.json and each epoch's adapter_config.json
+# (loss curves and the checkpoint choice need them).
+outputs/checkpoints/**/*.safetensors
+outputs/checkpoints/**/*.bin
+outputs/checkpoints/**/*.pt
+outputs/checkpoints/**/README.md
+outputs/_archive_v1_single_call
+# ---- local self-tests (inference/demo_baseline.py) -------------------------
+# not results: local MPS/CPU FP32 runs on a few samples
+outputs/runs/demo_*/
+demo_*.txt
+# quick timing / smoke checks on the remote machine (--run-name smoke...)
+outputs/runs/smoke*/
+
+# ---- environments / caches -------------------------------------------------
+__pycache__/
+*.pyc
+.pytest_cache/
+.ipynb_checkpoints/
+.venv/
+venv/
+.env
+nohup.out
+.DS_Store
+.vscode/
+.idea/
+# a Hugging Face cache inside the repo (e.g. HF_HOME=./hf_cache on RunPod): model weights, 3.4 GB
+hf_cache/
+.cache/
+
+# ---- personal notes ----------------------------------------------------------
+design.md

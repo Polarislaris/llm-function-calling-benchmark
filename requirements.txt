@@ -1,7 +1,8 @@
-# Python 3.11. CPU torch: pip install torch==2.14.1 --index-url https://download.pytorch.org/whl/cpu
-# GPU: install the CUDA build of torch instead, plus peft (LoRA)
+# Python 3.11. CPU torch (Windows/Linux): pip install torch==2.14.1 --index-url https://download.pytorch.org/whl/cpu
+# macOS: plain `pip install -r requirements.txt` (MPS build). GPU: install the CUDA build of torch instead.
 torch==2.14.1
 transformers==5.19.0
+peft==0.22.0
 huggingface_hub==2.2.0
 numpy==2.4.6
 accelerate==1.15.0

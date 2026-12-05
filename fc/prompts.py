@@ -1,5 +1,7 @@
 """The one prompt format, shared by all 4 configs (A/B/C/D) and by LoRA training.
 
+The model answers with a JSON array of one or more calls, the same shape as xLAM `answers`.
+
 LoRA training (zero-shot format, per the proposal):
   input  = render(tok, build_messages(sample))
   target = target_text(sample) + "<|im_end|>"      loss on target tokens only
@@ -10,10 +12,11 @@ import json
 
 SYSTEM_PROMPT = (
     "You are a function-calling assistant. You are given a list of available tools "
-    "(JSON) and a user query. Respond with a JSON array containing exactly one "
-    "function call, in the form "
-    '[{"name": "<tool name>", "arguments": {"<parameter>": <value>}}]. '
-    "Use only a tool from the list and only parameters defined for that tool. "
+    "(JSON) and a user query. Respond with a JSON array of function calls, one object "
+    'per call, in the form [{"name": "<tool name>", "arguments": {"<parameter>": <value>}}, ...]. '
+    "If the query asks for several things, make one call for each, in the order the "
+    "query asks for them; if it asks for one thing, return an array with one call. "
+    "Use only tools from the list and only parameters defined for that tool. "
     "Give argument values with the type the schema expects. Include optional "
     "parameters only when the query specifies them. Output only the JSON array, "
     "with no explanation."
@@ -30,8 +33,8 @@ def user_turn(sample: dict) -> str:
 
 
 def target_text(sample: dict) -> str:
-    """Expected output: the gold call as a 1-item JSON array (same shape as xLAM answers)."""
-    return json.dumps([sample["answer"]], ensure_ascii=False)
+    """Expected output: the gold calls as a JSON array, in xLAM order (same shape as xLAM answers)."""
+    return json.dumps(sample["answers"], ensure_ascii=False)
 
 
 def build_messages(sample: dict, demos: list[dict] | None = None) -> list[dict]:
