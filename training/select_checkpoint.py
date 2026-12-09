@@ -9,6 +9,7 @@ Expects, for every epoch folder epK in the training run, a scored, complete val 
 outputs/runs/lora_val_0shot_epK made from that exact adapter (checked by its hash).
 
     python training/select_checkpoint.py outputs/checkpoints/lora_r8
+    python training/select_checkpoint.py outputs/checkpoints/lora_r8_n500 --prefix n500_   # val runs lora_val_0shot_n500_epK
 Writes <train run>/selected.json  ({"path": ..., "checkpoint": ..., "candidates": [...]}).
 """
 import json
@@ -29,15 +30,16 @@ def choose(cands: list[dict]) -> dict:
     return min(cands, key=lambda c: (-c["full_correct"], c["val_loss"], c["epoch"]))
 
 
-def collect(train_dir: Path, runs_dir: Path = RUNS_DIR) -> list[dict]:
+def collect(train_dir: Path, runs_dir: Path = RUNS_DIR, prefix: str = "") -> list[dict]:
+    """prefix: checkpoint-name prefix of the val runs, e.g. "n500_" -> lora_val_0shot_n500_ep1."""
     val_loss = {r["epoch"]: r["val_loss"] for r in read_jsonl(train_dir / "eval_log.jsonl")}
     cands = []
     for ep_dir in sorted(train_dir.glob("ep*"), key=lambda p: int(p.name[2:])):
         epoch = int(ep_dir.name[2:])
-        run = runs_dir / f"lora_val_0shot_{ep_dir.name}"
+        run = runs_dir / f"lora_val_0shot_{prefix}{ep_dir.name}"
         if not (run / "summary.json").exists():
             raise SystemExit(f"missing {run}/summary.json: run inference/run_inference.py --split val "
-                             f"--shots 0 --adapter {ep_dir} --checkpoint {ep_dir.name}, then evaluation/score.py")
+                             f"--shots 0 --adapter {ep_dir} --checkpoint {prefix}{ep_dir.name}, then evaluation/score.py")
         cfg = json.loads((run / "config.json").read_text(encoding="utf-8"))
         summary = json.loads((run / "summary.json").read_text(encoding="utf-8"))
         weights = sha256_file(ep_dir / "adapter_model.safetensors")
@@ -55,8 +57,13 @@ def collect(train_dir: Path, runs_dir: Path = RUNS_DIR) -> list[dict]:
 
 
 def main():
-    train_dir = Path(sys.argv[1])
-    cands = collect(train_dir)
+    import argparse
+    ap = argparse.ArgumentParser()
+    ap.add_argument("train_dir")
+    ap.add_argument("--prefix", default="", help='val runs are lora_val_0shot_<prefix>epK, e.g. --prefix n500_')
+    args = ap.parse_args()
+    train_dir = Path(args.train_dir)
+    cands = collect(train_dir, prefix=args.prefix)
     best = choose(cands)
     path = Path(best["path"])
     try:

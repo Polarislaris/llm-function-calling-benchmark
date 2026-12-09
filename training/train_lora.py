@@ -8,6 +8,8 @@ effective batch 16, grad clip 1.0, seed 42.
     python training/train_lora.py --pilot 20
     # full run. L4 (24 GB): --micro-batch 4 --grad-ckpt ; A100: --micro-batch 16
     python training/train_lora.py --out outputs/checkpoints/lora_r8 --micro-batch 4 --grad-ckpt
+    # data-scale ablation: same settings, another (nested) training set
+    python training/train_lora.py --out outputs/checkpoints/lora_r8_n500 --train-file data/splits/scale/train_n500.jsonl --micro-batch 4 --grad-ckpt
 
 Writes to --out:
   config.json        args, data hashes, versions, GPU, trainable params, skipped long examples
@@ -30,7 +32,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 from fc.data import load_split  # noqa: E402
-from fc.io import sha256_file  # noqa: E402
+from fc.io import read_jsonl, sha256_file  # noqa: E402
 from fc.paths import CHECKPOINT_DIR, MODEL, SPLIT_DIR  # noqa: E402
 from training.sft_data import (collate, encode_split, length_grouped_batches,  # noqa: E402
                                n_target_tokens)
@@ -41,6 +43,8 @@ TARGET_MODULES = ["q_proj", "k_proj", "v_proj", "o_proj", "gate_proj", "up_proj"
 def parse_args(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", default=str(CHECKPOINT_DIR / "lora_r8"))
+    ap.add_argument("--train-file", default=str(SPLIT_DIR / "train.jsonl"),
+                    help="training set (data-scale ablation: data/splits/scale/train_nN.jsonl)")
     ap.add_argument("--epochs", type=int, default=2)
     ap.add_argument("--lr", type=float, default=2e-4)
     ap.add_argument("--rank", type=int, default=8)
@@ -114,7 +118,8 @@ def main(argv=None):
 
     # ------------------------------------------------------------ data
     tok = AutoTokenizer.from_pretrained(MODEL)
-    train_rows = load_split("train")[: args.limit] if args.limit else load_split("train")
+    train_rows = read_jsonl(args.train_file)
+    train_rows = train_rows[: args.limit] if args.limit else train_rows
     val_rows = load_split("val")[: args.eval_limit] if args.eval_limit else load_split("val")
     train, dropped = encode_split(train_rows, tok, args.max_len, args.drop_long)
     val, val_dropped = encode_split(val_rows, tok, args.max_len, args.drop_long)
@@ -154,7 +159,7 @@ def main(argv=None):
         "accum": accum, "steps_per_epoch": per_epoch, "total_steps": total_steps, "warmup_steps": warmup,
         "trainable_params": trainable, "total_params": total_params, "target_modules": TARGET_MODULES,
         "n_train": len(train), "n_val": len(val), "skipped_long": {"train": dropped, "val": val_dropped},
-        "train_sha256": sha256_file(SPLIT_DIR / "train.jsonl"), "val_sha256": sha256_file(SPLIT_DIR / "val.jsonl"),
+        "train_file": args.train_file, "train_sha256": sha256_file(args.train_file), "val_sha256": sha256_file(SPLIT_DIR / "val.jsonl"),
         "torch": torch.__version__, "transformers": transformers.__version__, "peft": peft.__version__,
         "platform": platform.platform(), "finished": False,
     }

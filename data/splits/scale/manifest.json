@@ -1,0 +1,94 @@
+{
+  "sizes": [
+    500,
+    1000,
+    3000,
+    6000,
+    12000
+  ],
+  "seed": 42,
+  "nested": "500 ⊂ 1000 ⊂ 3000 ⊂ 6000 ⊂ 12000; n3000 = data/splits/train.jsonl",
+  "stratify_by": "calls per answer, buckets 1/2/3/4/5+ (same quotas as the main split)",
+  "source": "500/1000: subsets of train; 6000/12000: train + new samples from the clean pool (never val/test ids; pool has no duplicate queries)",
+  "call_counts": {
+    "n500": {
+      "1": 237,
+      "2": 212,
+      "3+": 51,
+      "by_bucket": {
+        "1": 237,
+        "2": 212,
+        "3": 39,
+        "4": 9,
+        "5+": 3
+      }
+    },
+    "n1000": {
+      "1": 474,
+      "2": 424,
+      "3+": 102,
+      "by_bucket": {
+        "1": 474,
+        "2": 424,
+        "3": 78,
+        "4": 18,
+        "5+": 6
+      }
+    },
+    "n3000": {
+      "1": 1423,
+      "2": 1271,
+      "3+": 306,
+      "by_bucket": {
+        "1": 1423,
+        "2": 1271,
+        "3": 235,
+        "4": 53,
+        "5+": 18
+      }
+    },
+    "n6000": {
+      "1": 2846,
+      "2": 2542,
+      "3+": 612,
+      "by_bucket": {
+        "1": 2846,
+        "2": 2542,
+        "3": 470,
+        "4": 106,
+        "5+": 36
+      }
+    },
+    "n12000": {
+      "1": 5692,
+      "2": 5085,
+      "3+": 1223,
+      "by_bucket": {
+        "1": 5692,
+        "2": 5085,
+        "3": 939,
+        "4": 211,
+        "5+": 73
+      }
+    }
+  },
+  "new_samples_vs_train": {
+    "n500": 0,
+    "n1000": 0,
+    "n3000": 0,
+    "n6000": 3000,
+    "n12000": 9000
+  },
+  "files_sha256": {
+    "train_n500.jsonl": "0d79375f8a64d6733b0617806c864767eaf17b5ff21dc491d803e3e765b63e7a",
+    "train_n1000.jsonl": "81af916d384814f0a830e374bf1913e1da3e396b797eb3ef5837dd456addb86f",
+    "train_n3000.jsonl": "d67119b6a5cac71c3ab794aa3e47e5f15825607969ca91b719b275093f797bdd",
+    "train_n6000.jsonl": "b909c973d27437c97d4e11c7936bb67bbcf5d13c5dc1993ab36b2d19c8278d9e",
+    "train_n12000.jsonl": "7ec87f416d1d3bca3e51faa9da1d995c1c0f8b07ad2886f8c6724d8b35a31040"
+  },
+  "base_files_sha256": {
+    "train.jsonl": "d67119b6a5cac71c3ab794aa3e47e5f15825607969ca91b719b275093f797bdd",
+    "val.jsonl": "c6910a7f61af281332d9aa1686658516cc379f2d30265f55aa53f2876da89710",
+    "test.jsonl": "bcbd714b3cb3b524b2522905d93fdd85d59902315615b6a8499dc343d8e6d37a"
+  }
+}
