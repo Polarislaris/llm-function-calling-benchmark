@@ -2,6 +2,51 @@
 
 COMP 576 课程项目。成员：Xin You、Sara Linden、Yuan Wang
 
+> ### 🆕 更新：数据量消融实验的训练集（500 / 1000 / 3000 / 6000 / 12000）
+>
+> **位置：** `data/splits/scale/`
+>
+> | 文件 | 条数 | 1-call / 2-call / 3+-call | 来源 |
+> |---|---:|---|---|
+> | `train_n500.jsonl` | 500 | 237 / 212 / 51 | 原 train 的子集 |
+> | `train_n1000.jsonl` | 1,000 | 474 / 424 / 102 | 原 train 的子集 |
+> | `train_n3000.jsonl` | 3,000 | 1,423 / 1,271 / 306 | 与 `data/splits/train.jsonl` 完全相同（主实验） |
+> | `train_n6000.jsonl` | 6,000 | 2,846 / 2,542 / 612 | 原 train + 3,000 条新样本 |
+> | `train_n12000.jsonl` | 12,000 | 5,692 / 5,085 / 1,223 | 原 train + 9,000 条新样本 |
+> | `manifest.json` | | | 各集合的分组计数和文件哈希 |
+>
+> - **嵌套：** 500 ⊂ 1000 ⊂ 3000 ⊂ 6000 ⊂ 12000，固定随机种子 42。
+> - **分层：** 和主实验的划分用同一套规则（按调用个数分层），各集合的 1 / 2 / 3+ 调用比例都约为 47% / 42% / 10%。
+> - **没有泄漏：** 新样本来自清洗后的数据池，不包含 val/test 的任何样本或重复问题。val、test 和 3 个示例都没有改动，结果可以直接和 A/B/C/D 比较。
+> - **长度检查：** 所有样本都在训练长度上限（4,096 token）以内，最长 2,286。
+> - **重新生成：** 运行 `python preprocess/make_scale_splits.py`（需要 `data/raw/` 里的原始数据）。检查脚本是 `python tests/test_scale_splits.py`。
+>
+> **如何用这些数据训练**（以 500 为例，其他大小把 `n500` 换成 `n1000` / `n6000` / `n12000`）：
+>
+> ```bash
+> # 1. 训练：超参数和主实验相同，只用 --train-file 换训练集
+> python training/train_lora.py --out outputs/checkpoints/lora_r8_n500 \
+>     --train-file data/splits/scale/train_n500.jsonl --micro-batch 4 --grad-ckpt
+>
+> # 2. 每个 epoch 在 val 上推理并打分（--checkpoint 带上 n500_ 前缀，避免覆盖主实验的运行）
+> python inference/run_inference.py --split val --shots 0 --adapter outputs/checkpoints/lora_r8_n500/ep1 --checkpoint n500_ep1
+> python inference/run_inference.py --split val --shots 0 --adapter outputs/checkpoints/lora_r8_n500/ep2 --checkpoint n500_ep2
+> python evaluation/score.py outputs/runs/lora_val_0shot_n500_ep1 outputs/runs/lora_val_0shot_n500_ep2
+>
+> # 3. 按主实验的规则选 checkpoint（--prefix 和上一步的前缀一致）
+> python training/select_checkpoint.py outputs/checkpoints/lora_r8_n500 --prefix n500_
+>
+> # 4. 用选中的 checkpoint 在 test 上只跑一次
+> SEL=$(python -c "import json;print(json.load(open('outputs/checkpoints/lora_r8_n500/selected.json'))['path'])")
+> python inference/run_inference.py --split test --shots 0 --adapter $SEL --checkpoint n500
+> python evaluation/score.py outputs/runs/lora_test_0shot_n500
+> python evaluation/error_breakdown.py outputs/runs/lora_test_0shot_n500
+> ```
+>
+> - `--train-file` 不加时默认使用 `data/splits/train.jsonl`，主实验不受影响。
+> - 3000 的结果直接用主实验的 `lora_r8`（C），不用重新训练。
+> - 超参数固定（2 个 epoch，lr 2e-4），所以训练步数随数据量变化：500 条约 64 步，12,000 条约 1,500 步（A100 上约 45 分钟）。
+
 我们用 **Qwen3-1.7B** 在 **xLAM-60k** 数据集上做函数调用（function calling），比较两种让模型适应任务的方法：
 **提示（few-shot prompting）** 和 **LoRA 微调**。
 
