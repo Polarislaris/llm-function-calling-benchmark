@@ -1,0 +1,2 @@
+{"epoch": 1, "step": 32, "val_loss": 0.04227}
+{"epoch": 2, "step": 64, "val_loss": 0.0387}

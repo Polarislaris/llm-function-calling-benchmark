@@ -1,0 +1,139 @@
+{
+  "n": 1000,
+  "json_valid": 0.992,
+  "parsed": 0.996,
+  "count_correct": 0.979,
+  "tool_correct": 0.971,
+  "full_correct": 0.791,
+  "full_correct_lenient": 0.791,
+  "call_f1": 0.8359357142857143,
+  "arg_f1": 0.916814119054078,
+  "schema_compliant": 0.973,
+  "mean_pred_calls": 1.641,
+  "full_correct_ci": [
+    0.766,
+    0.816
+  ],
+  "complete": true,
+  "gold_schema_compliant": 0.975,
+  "by_n_calls": {
+    "1": {
+      "n": 474,
+      "full_correct": 0.8207,
+      "full_correct_ci": [
+        0.7848,
+        0.8544
+      ],
+      "call_f1": 0.8221
+    },
+    "2": {
+      "n": 424,
+      "full_correct": 0.7642,
+      "full_correct_ci": [
+        0.7241,
+        0.8066
+      ],
+      "call_f1": 0.8399
+    },
+    "3+": {
+      "n": 102,
+      "full_correct": 0.7647,
+      "full_correct_ci": [
+        0.6765,
+        0.8431
+      ],
+      "call_f1": 0.8837
+    }
+  },
+  "by_n_tools": {
+    "1": {
+      "n": 275,
+      "full_correct": 0.8109,
+      "full_correct_ci": [
+        0.7636,
+        0.8545
+      ],
+      "call_f1": 0.8246
+    },
+    "2-3": {
+      "n": 417,
+      "full_correct": 0.765,
+      "full_correct_ci": [
+        0.7242,
+        0.8034
+      ],
+      "call_f1": 0.8212
+    },
+    "4+": {
+      "n": 308,
+      "full_correct": 0.8084,
+      "full_correct_ci": [
+        0.763,
+        0.8506
+      ],
+      "call_f1": 0.8661
+    }
+  },
+  "by_n_args": {
+    "0-1": {
+      "n": 233,
+      "full_correct": 0.9227,
+      "full_correct_ci": [
+        0.8884,
+        0.9571
+      ],
+      "call_f1": 0.9227
+    },
+    "2-3": {
+      "n": 527,
+      "full_correct": 0.8121,
+      "full_correct_ci": [
+        0.778,
+        0.8444
+      ],
+      "call_f1": 0.8468
+    },
+    "4+": {
+      "n": 240,
+      "full_correct": 0.6167,
+      "full_correct_ci": [
+        0.5542,
+        0.675
+      ],
+      "call_f1": 0.7278
+    }
+  },
+  "by_multi_call_kind": {
+    "same_fn": {
+      "n": 186,
+      "full_correct": 0.7957,
+      "full_correct_ci": [
+        0.7366,
+        0.8548
+      ],
+      "call_f1": 0.8248
+    },
+    "different_fns": {
+      "n": 320,
+      "full_correct": 0.7531,
+      "full_correct_ci": [
+        0.7063,
+        0.8
+      ],
+      "call_f1": 0.8647
+    },
+    "mixed": {
+      "n": 20,
+      "full_correct": 0.65,
+      "full_correct_ci": [
+        0.45,
+        0.85
+      ],
+      "call_f1": 0.8067
+    }
+  },
+  "hit_max_new_tokens": 3,
+  "mean_prompt_tokens": 491.2,
+  "mean_new_tokens": 56.0,
+  "mean_sec_per_sample": 4.27
+}
