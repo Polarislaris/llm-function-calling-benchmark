@@ -1,0 +1,8 @@
+system,n_errors,invalid_format,wrong_call_count,wrong_tool,missing_argument,extra_argument,wrong_value
+"Base, 0-shot",304,42,13,7,24,73,145
+"Base, 3-shot",291,39,16,11,24,71,130
+"LoRA, n=500",249,14,23,8,31,44,129
+"LoRA, n=1,000",209,8,13,8,36,30,114
+"LoRA, n=3,000",193,3,7,9,39,28,107
+"LoRA, n=6,000",181,2,5,7,34,26,107
+"LoRA, n=12,000",157,2,4,5,25,25,96

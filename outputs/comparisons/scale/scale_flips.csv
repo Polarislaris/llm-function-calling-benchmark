@@ -1,0 +1,6 @@
+from,to,fixed,broken,still_wrong,still_right
+"Base, 0-shot","LoRA, n=500",90,35,214,661
+"LoRA, n=500","LoRA, n=1,000",54,14,195,737
+"LoRA, n=1,000","LoRA, n=3,000",36,20,173,771
+"LoRA, n=3,000","LoRA, n=6,000",30,18,163,789
+"LoRA, n=6,000","LoRA, n=12,000",37,13,144,806
